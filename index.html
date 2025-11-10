@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>رسالة إلى رغد 💌</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        html {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #f9e8f0 0%, #f5d6e8 50%, #f0c8e0 100%);
+            color: #5a2d47;
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            direction: rtl;
+            overflow: hidden;
+            touch-action: manipulation;
+            padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+        }
+
+        .container {
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            position: relative;
+            width: 100%;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(2deg); }
+        }
+
+        @keyframes glow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.03); }
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        .animate-float {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .animate-glow {
+            animation: glow 3.5s ease-in-out infinite;
+        }
+
+        .animate-sparkle {
+            animation: sparkle 2.5s ease-in-out infinite;
+        }
+
+        /* Heart Icon */
+        .heart-icon {
+            width: 24px;
+            height: 24px;
+            background: currentColor;
+            position: relative;
+            transform: rotate(45deg);
+            display: inline-block;
+            border-radius: 2px;
+        }
+
+        .heart-icon:before,
+        .heart-icon:after {
+            content: '';
+            width: 24px;
+            height: 24px;
+            background: currentColor;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .heart-icon:before {
+            top: -12px;
+            left: 0;
+        }
+
+        .heart-icon:after {
+            top: 0;
+            left: -12px;
+        }
+
+        /* Envelope Styles - Optimized for Mobile */
+        .envelope-container {
+            perspective: 800px;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            width: 90%;
+            max-width: 320px;
+            min-height: 280px;
+            z-index: 10;
+            margin: 0 auto;
+        }
+
+        .envelope-container:active:not(.open) {
+            transform: scale(0.98);
+        }
+
+        .envelope-container.open {
+            transform: scale(0.95);
+        }
+
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 260px;
+            background: linear-gradient(135deg, #f0e6d0, #e8d8c0);
+            border-radius: 14px;
+            box-shadow: 
+                0 8px 30px rgba(219, 112, 147, 0.25),
+                0 4px 15px rgba(219, 112, 147, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            border: 1.5px solid #e0d0b8;
+            touch-action: manipulation;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 130px;
+            background: linear-gradient(135deg, #e8d8c0, #dcc8a8);
+            border-radius: 14px 14px 0 0;
+            transform-origin: top;
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+            border-bottom: 2px solid #d4b898;
+        }
+
+        .envelope-flap.open {
+            transform: rotateX(180deg);
+        }
+
+        .flap-heart {
+            position: absolute;
+            top: 55%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotateX(180deg);
+            color: #db7093;
+            opacity: 0.5;
+        }
+
+        .letter {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            background: linear-gradient(135deg, #fffaf0, #fff8e1);
+            border-radius: 8px;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 
+                0 3px 15px rgba(91, 45, 71, 0.12),
+                inset 0 0 0 1px rgba(219, 112, 147, 0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            overflow: hidden;
+        }
+
+        .letter.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.15s;
+        }
+
+        .seal {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #db7093, #c71585);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 
+                0 3px 12px rgba(219, 112, 147, 0.35),
+                0 2px 6px rgba(199, 21, 133, 0.25);
+            animation: glow 3s ease-in-out infinite;
+            border: 1.5px solid #fff;
+            z-index: 5;
+        }
+
+        .instruction {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #8b5a7c;
+            font-size: 0.9rem;
+            font-weight: 500;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 0.6rem 1.2rem;
+            border-radius: 18px;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            max-width: 85%;
+            line-height: 1.4;
+        }
+
+        /* Hearts in background */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: #db7093;
+            opacity: 0.12;
+        }
+
+        /* Content styles */
+        .main-heart {
+            color: #db7093;
+            margin-bottom: 1rem;
+            animation: glow 4s ease-in-out infinite;
+        }
+
+        .name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #c71585;
+            margin-bottom: 1.2rem;
+            text-shadow: 0 1px 2px rgba(199, 21, 133, 0.15);
+            line-height: 1.2;
+        }
+
+        .message {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 1.2rem;
+            color: #5a2d47;
+            font-weight: 500;
+            text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
+        }
+
+        .small-heart {
+            color: #db7093;
+            opacity: 0.7;
+            animation: sparkle 3s ease-in-out infinite;
+        }
+
+        /* Decorative elements */
+        .sparkle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #ffd700;
+            border-radius: 50%;
+            animation: sparkle 2s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 380px) {
+            .envelope-container {
+                width: 95%;
+                max-width: 280px;
+            }
+            
+            .envelope {
+                height: 240px;
+            }
+            
+            .envelope-flap {
+                height: 120px;
+            }
+            
+            .letter {
+                padding: 1.2rem;
+            }
+            
+            .name {
+                font-size: 1.6rem;
+            }
+            
+            .message {
+                font-size: 0.95rem;
+            }
+            
+            .instruction {
+                font-size: 0.85rem;
+                padding: 0.5rem 1rem;
+            }
+        }
+
+        @media (max-height: 700px) {
+            .container {
+                padding: 0.5rem;
+            }
+            
+            .envelope {
+                height: 240px;
+            }
+            
+            .instruction {
+                margin-top: 1rem;
+            }
+        }
+
+        /* iPhone notch safe areas */
+        @supports (padding: max(0px)) {
+            body {
+                padding-left: env(safe-area-inset-left);
+                padding-right: env(safe-area-inset-right);
+                padding-top: env(safe-area-inset-top);
+                padding-bottom: env(safe-area-inset-bottom);
+            }
+        }
+
+        /* Prevent zoom on double tap */
+        .envelope-container {
+            touch-action: pan-y;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Floating hearts background -->
+        <div class="floating-hearts">
+            <div class="floating-heart animate-float" style="top: 12%; left: 5%; width: 22px; height: 22px;">
+                <div class="heart-icon"></div>
+            </div>
+            <div class="floating-heart animate-float" style="top: 20%; right: 12%; width: 18px; height: 18px; animation-delay: 1.5s;">
+                <div class="heart-icon"></div>
+            </div>
+            <div class="floating-heart animate-float" style="bottom: 22%; left: 12%; width: 26px; height: 26px; animation-delay: 2.3s;">
+                <div class="heart-icon"></div>
+            </div>
+            <div class="floating-heart animate-float" style="bottom: 12%; right: 5%; width: 20px; height: 20px; animation-delay: 1.9s;">
+                <div class="heart-icon"></div>
+            </div>
+            <div class="floating-heart animate-float" style="top: 35%; left: 15%; width: 16px; height: 16px; animation-delay: 0.7s;">
+                <div class="heart-icon"></div>
+            </div>
+            <div class="floating-heart animate-float" style="bottom: 35%; right: 15%; width: 19px; height: 19px; animation-delay: 3s;">
+                <div class="heart-icon"></div>
+            </div>
+        </div>
+
+        <!-- Sparkles -->
+        <div class="sparkle" style="top: 18%; right: 8%; animation-delay: 0.8s;"></div>
+        <div class="sparkle" style="top: 55%; left: 12%; animation-delay: 1.8s;"></div>
+        <div class="sparkle" style="bottom: 25%; right: 20%; animation-delay: 2.5s;"></div>
+
+        <!-- Envelope Container -->
+        <div class="envelope-container" id="envelope">
+            <div class="envelope">
+                <!-- Envelope flap -->
+                <div class="envelope-flap" id="flap">
+                    <div class="flap-heart">
+                        <div class="heart-icon"></div>
+                    </div>
+                </div>
+
+                <!-- Letter -->
+                <div class="letter" id="letter">
+                    <div class="main-heart">
+                        <div class="heart-icon" style="width: 42px; height: 42px;"></div>
+                    </div>
+                    
+                    <h2 class="name">رغد 🌸</h2>
+
+                    <p class="message">
+                        أنتِ نعمة من الله<br>
+                        ووجودك في حياتي<br>
+                        يجعل كل شيء أجمل<br>
+                        💕
+                    </p>
+
+                    <div class="small-heart">
+                        <div class="heart-icon"></div>
+                    </div>
+                </div>
+
+                <!-- Seal -->
+                <div class="seal" id="seal">
+                    <div class="heart-icon" style="width: 18px; height: 18px; background: white; transform: rotate(45deg);"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instruction -->
+        <p class="instruction" id="instruction">👆 اضغط على المغلف لفتح الرسالة</p>
+    </div>
+
+    <script>
+        // Mobile optimized touch events
+        const envelope = document.getElementById('envelope');
+        const flap = document.getElementById('flap');
+        const letter = document.getElementById('letter');
+        const seal = document.getElementById('seal');
+        const instruction = document.getElementById('instruction');
+
+        let isOpen = false;
+        let isAnimating = false;
+
+        function toggleEnvelope() {
+            if (isAnimating) return;
+            
+            isAnimating = true;
+            isOpen = !isOpen;
+            
+            if (isOpen) {
+                envelope.classList.add('open');
+                flap.classList.add('open');
+                letter.classList.add('visible');
+                seal.style.display = 'none';
+                instruction.textContent = '👆 اضغط لإغلاق الرسالة';
+            } else {
+                envelope.classList.remove('open');
+                flap.classList.remove('open');
+                letter.classList.remove('visible');
+                seal.style.display = 'flex';
+                instruction.textContent = '👆 اضغط على المغلف لفتح الرسالة';
+            }
+            
+            // Reset animation flag
+            setTimeout(() => {
+                isAnimating = false;
+            }, 500);
+        }
+
+        // Touch events for mobile
+        envelope.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            if (!isOpen) {
+                envelope.style.transform = 'scale(0.98)';
+            }
+        }, { passive: false });
+
+        envelope.addEventListener('touchend', function(e) {
+            e.preventDefault();
+            if (!isOpen) {
+                envelope.style.transform = 'scale(1)';
+            }
+            toggleEnvelope();
+        }, { passive: false });
+
+        // Click event for desktop
+        envelope.addEventListener('click', toggleEnvelope);
+
+        // Prevent context menu on mobile
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            return false;
+        });
+
+        // Prevent zoom on double tap
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function(event) {
+            const now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+
+        // Handle orientation change
+        window.addEventListener('orientationchange', function() {
+            setTimeout(() => {
+                window.scrollTo(0, 0);
+            }, 100);
+        });
+
+        // Prevent bounce on iOS
+        document.body.addEventListener('touchmove', function(e) {
+            if (e.target === document.body || e.target === document.documentElement) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+    </script>
+</body>
+</html>
